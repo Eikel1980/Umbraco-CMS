@@ -23,13 +23,18 @@
     var serverUrl = mountPath.Length == 0 ? null : Microsoft.AspNetCore.Http.Extensions.UriHelper.BuildAbsolute(Context.Request.Scheme, Context.Request.Host, mountPath);
     var backOfficeAssetsPath = BackOfficePathGenerator.BackOfficeAssetsPath;
     var loginLogoImageAlternative = Url.RouteUrl(BackOfficeGraphicsController.LoginLogoAlternativeRouteName, new {Version= "1"});
+    var favicon = Url.RouteUrl(BackOfficeGraphicsController.FaviconRouteName, new {Version= "1"});
+    if (favicon is not null && !Context.Request.PathBase.HasValue)
+    {
+        favicon = mountPath + favicon;
+    }
 }<!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <base href="@backOfficePath.EnsureEndsWith('/')" />
-    <link rel="icon" type="image/svg+xml" href="@backOfficeAssetsPath/assets/favicon.svg" />
+    <link rel="icon" href="@favicon" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="mobile-web-app-capable" content="yes"/>
     <meta name="robots" content="noindex, nofollow"/>
